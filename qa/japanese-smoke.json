@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-15",
+  "cases": [
+    {
+      "game": "お絵描きクイズ",
+      "result": true
+    },
+    {
+      "game": "お絵描き伝言ゲーム",
+      "result": true
+    },
+    {
+      "game": "🎨 お絵描きリレー",
+      "result": true
+    },
+    {
+      "game": "チームチャレンジ",
+      "result": true
+    },
+    {
+      "game": "記憶でお絵描き",
+      "result": true
+    }
+  ]
+}

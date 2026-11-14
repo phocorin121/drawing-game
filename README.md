@@ -1,2 +1,39 @@
 # drawing-game
 お絵描きゲーム
+
+## Draw & Guess Party — v17 UI / bug fixes
+
+既存v17（`5b655adaca21bb9bf670b89cfb6c01d613acedaf`）からの改善です。
+クイズ、伝言、リレー、記憶、チームチャレンジの5ゲームを維持しています。
+
+### Web試作品の起動
+
+Node.jsがある環境で、次を実行してください。追加パッケージのインストールは不要です。
+
+```sh
+node serve.cjs
+```
+
+ブラウザで `http://127.0.0.1:4173` を開きます。終了は実行したターミナルで Ctrl+C。
+`index.html`・`party.css`・`party.js` を同じ場所に置けば、静的サイトとしても動作します。
+初期表示は英語で、ホーム右上から日本語へ変更できます。効果音の設定も保存されます。
+
+### 確認
+
+```sh
+node --check party.js
+node --test tests/storage.test.cjs
+```
+
+ブラウザの実操作テスト結果は [qa/verification.md](qa/verification.md)、
+人数・タイマー別38ケースの記録は [qa/browser-matrix.json](qa/browser-matrix.json) を参照してください。
+
+### 保存データ
+
+v17と同じ `drawGuessMuseumV1`、`drawGuessTeamBest`、`drawGuessLastResult` を使用します。
+既存作品を移行・初期化せず、20件を超えた古い作品も自動削除しません。
+保存容量が不足した場合は既存作品を保持して案内を表示します。
+保存はブラウザとアクセス先ごとに分かれます。別URLや別ブラウザへ自動的に引き継がれるものではありません。
+PNGの保存とOS共有は端末・ブラウザに依存します。保存リンクと画像長押しの案内を用意しています。
+
+今回はWeb版のみです。Android移植・広告・Google Play公開準備は含みません。
