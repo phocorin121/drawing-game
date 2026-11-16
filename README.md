@@ -22,10 +22,11 @@ node serve.cjs
 
 ```sh
 node --check party.js
-node --test tests/storage.test.cjs
+node --test tests/storage.test.cjs tests/restore.test.cjs
 ```
 
-ブラウザの実操作テスト結果は [qa/verification.md](qa/verification.md)、
+最新のUI追加改善・確認結果は [qa/revision-2026-11-16.md](qa/revision-2026-11-16.md)。
+最初のブラウザ実操作テスト結果は [qa/verification.md](qa/verification.md)、
 人数・タイマー別38ケースの記録は [qa/browser-matrix.json](qa/browser-matrix.json) を参照してください。
 
 ### 保存データ
