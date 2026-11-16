@@ -11,3 +11,9 @@ test('saved 90-second drawing timer stays 90 seconds on replay',()=>{const f=fix
 test('v17 results without new fields still load with safe defaults',()=>{const f=fixture();f.restore({mode:'memory',players:['A','B'],scores:[0,0],steps:[]});assert.equal(f.context.prompt,'');assert.equal(f.context.seconds,60);assert.equal(f.context.memoryExampleUrl,'')});
 test('invalid player counts and unsupported game IDs are rejected',()=>{for(const bad of [{...saved,players:[]},{...saved,players:Array(11).fill('A')},{...saved,mode:'unknown'}])assert.throws(()=>fixture().restore(bad),/Invalid saved result/)});
 test('saving a result includes the prompt and replay settings',()=>{const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');const expression=html.match(/safeStore\('drawGuessLastResult',(JSON\.stringify\([\s\S]*?\))\)\}async function shareResult/)[1];const ctx=vm.createContext({...saved,$:()=>({value:'むずかしい'})});const result=JSON.parse(vm.runInContext(expression,ctx));assert.equal(result.prompt,'猫');assert.equal(result.seconds,0);assert.equal(result.difficulty,'むずかしい')});
+
+test('the last-result snapshot includes variant and winner metadata when available',()=>{
+  const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');const expression=html.match(/safeStore\('drawGuessLastResult',(JSON\.stringify\([\s\S]*?\))\)\}async function shareResult/)[1];
+  const ctx=vm.createContext({...saved,$:()=>({value:'ふつう'}),partyResultMetadata:()=>({variant:'contest',contestWinners:[1],contestJudged:true})});
+  const result=JSON.parse(vm.runInContext(expression,ctx));assert.deepEqual(result.party,{variant:'contest',contestWinners:[1],contestJudged:true});
+});

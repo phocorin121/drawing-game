@@ -4,10 +4,10 @@
 ## Draw & Guess Party — v17 UI / bug fixes
 
 既存v17（`5b655adaca21bb9bf670b89cfb6c01d613acedaf`）からの改善です。
-クイズ、伝言、リレー、記憶、チームチャレンジの5ゲームを維持しています。
+ホームの5ゲームはクイズ・伝言・絵しりとり・コンテスト・チームです。以前のリレーと記憶ゲームも設定から選べます。
 
 **現在の確定ルールは [GAME_RULES.md](GAME_RULES.md)。**
-伝言は「最後の人が言葉で回答」、記憶は「全員で一度だけ10秒見る」流れです。
+クイズに惜しい5点、伝言の最終回答者に全員の絵、少人数対応の絵しりとり、お手本を見ながら競うコンテストを追加しています。
 
 ### Web試作品の起動
 
@@ -18,17 +18,18 @@ node serve.cjs
 ```
 
 ブラウザで `http://127.0.0.1:4173` を開きます。終了は実行したターミナルで Ctrl+C。
-`index.html`・`party.css`・`party.js`・`game-flow.js` を同じ場所に置けば、静的サイトとしても動作します。
+`index.html`・`party.css`・`party.js`・`game-flow.js`・`rules-core.js`・`party-rules.js` を同じ場所に置けば、静的サイトとしても動作します。
 初期表示は英語で、ホーム右上から日本語へ変更できます。効果音の設定も保存されます。
 
 ### 確認
 
 ```sh
 node --check party.js
-node --test tests/storage.test.cjs tests/restore.test.cjs tests/telephone-prompt.test.cjs tests/game-flow.test.cjs
+node --test tests/storage.test.cjs tests/restore.test.cjs tests/telephone-prompt.test.cjs tests/game-flow.test.cjs tests/party-rules.test.cjs
 ```
 
-今回のルール変更とブラウザ確認は [qa/rules-flow-2026-11-16.md](qa/rules-flow-2026-11-16.md)。
+最新の改善案と5ゲームの確認は [qa/party-rules-2026-11-16.md](qa/party-rules-2026-11-16.md)。
+前回のルール変更とブラウザ確認は [qa/rules-flow-2026-11-16.md](qa/rules-flow-2026-11-16.md)。
 UI追加改善・確認結果は [qa/revision-2026-11-16.md](qa/revision-2026-11-16.md)。
 最初のブラウザ実操作テスト結果は [qa/verification.md](qa/verification.md)、
 人数・タイマー別38ケースの記録は [qa/browser-matrix.json](qa/browser-matrix.json) を参照してください。

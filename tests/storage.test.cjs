@@ -23,3 +23,10 @@ test('empty histories do not create gallery entries',async()=>{const f=fixture()
 test('restoring a result does not duplicate an artwork',async()=>{const f=fixture([{id:'keep'}]);vm.runInContext('skipArtworkSave=true',f.context);await f.save();assert.equal(f.read().length,1)});
 test('actual v17 museum delete handler removes only the selected record',async()=>{const f=fixture([{id:'keep'},{id:'delete-test'}]);const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');const handler=html.match(/del\.onclick=(.+?);card\.append/)[1];let refreshes=0;Object.assign(f.context,{a:{id:'delete-test'},getMuseum:f.read,openMuseum:()=>refreshes++,confirmAction:(_message,confirmed)=>confirmed()});const remove=vm.runInContext(handler,f.context);await remove();assert.deepEqual(f.read(),[{id:'keep'}]);assert.equal(refreshes,1)});
 test('telephone museum records keep the original prompt and final answer',async()=>{const f=fixture();f.context.prompt='猫';const history=[{type:'drawing',player:'A',value:'picture'},{type:'text',player:'B',value:'cat',role:'final-guess'}];await f.save('telephone',history);assert.equal(f.read()[0].telephone.prompt,'猫');assert.equal(f.read()[0].telephone.answer.value,'cat');assert.equal(f.read()[0].stages.length,1)});
+
+test('new game metadata is snapshotted before replay mutates winner and chain data',async()=>{
+  const f=fixture([{id:'v17'}]);const meta={variant:'word-chain',language:'ja',chainWords:[{chainWord:'りんご',receivedGuess:''}],chainFinal:{value:'とまと'},contestWinners:[1]};
+  f.context.partyResultMetadata=()=>meta;
+  const pending=f.save();meta.chainWords[0].chainWord='next game';meta.chainFinal.value='next answer';meta.contestWinners.push(0);
+  await pending;assert.equal(f.read()[0].party.chainWords[0].chainWord,'りんご');assert.equal(f.read()[0].party.chainFinal.value,'とまと');assert.deepEqual(f.read()[0].party.contestWinners,[1]);assert.equal(f.read()[1].id,'v17');
+});
