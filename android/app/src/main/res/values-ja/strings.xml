@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">お絵描きパーティー</string>
+    <string name="saved">画像を保存しました</string>
+    <string name="save_failed">画像を保存・共有できませんでした。もう一度お試しください。</string>
+    <string name="busy">現在の画像操作を完了してください。</string>
+    <string name="share_title">作品を共有</string>
+</resources>

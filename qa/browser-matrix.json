@@ -1,0 +1,234 @@
+{
+  "date": "2026-11-15",
+  "browser": "Codex in-app browser (Chromium)",
+  "cases": [
+    {
+      "game": "Drawing Telephone",
+      "players": 2,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 2,
+      "timer": false,
+      "result": "passed; prior strokes protected"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 2,
+      "timer": true,
+      "result": "passed; 10s reference hidden; 30s drawing auto-advanced"
+    },
+    {
+      "game": "Team Challenge",
+      "players": 3,
+      "timer": false,
+      "result": "passed; correct/incorrect; streak 1; guesser rotates"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 2,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 2,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 3,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 3,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 5,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 5,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 10,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Draw & Guess",
+      "players": 10,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 2,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 3,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 3,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 5,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 5,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 10,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Telephone",
+      "players": 10,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 2,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 3,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 3,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 5,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 5,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 10,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Drawing Relay",
+      "players": 10,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Team Challenge",
+      "players": 3,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Team Challenge",
+      "players": 5,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Team Challenge",
+      "players": 5,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Team Challenge",
+      "players": 10,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Team Challenge",
+      "players": 10,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 2,
+      "timer": false,
+      "result": "passed; same reference"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 3,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 3,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 5,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 5,
+      "timer": true,
+      "result": "passed"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 10,
+      "timer": false,
+      "result": "passed"
+    },
+    {
+      "game": "Memory Sketch",
+      "players": 10,
+      "timer": true,
+      "result": "passed"
+    }
+  ]
+}

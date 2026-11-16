@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-16",
+  "base": "8f34145cc0cdd38fff456c657cba2b80537db2c0",
+  "method": "CUA browser UI buttons/input; no app-state injection",
+  "cases": [
+    {
+      "game": "telephone",
+      "count": 2,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 2,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 60,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 3,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 3,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 60,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 5,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 5,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 60,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 10,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "telephone",
+      "count": 10,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 60,
+      "scope": "n-1 drawings, final player types guess, comparison, home"
+    },
+    {
+      "game": "memory",
+      "count": 2,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 2,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 90,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 3,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 3,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 30,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 5,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 5,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 90,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 10,
+      "timer": false,
+      "result": "passed",
+      "drawingLimitSeconds": 0,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    },
+    {
+      "game": "memory",
+      "count": 10,
+      "timer": true,
+      "result": "passed",
+      "drawingLimitSeconds": 90,
+      "scope": "one real shared 10-second preview, n private drawings, n+1 comparison images, home"
+    }
+  ],
+  "additional": [
+    "English telephone2 with pointer drawing",
+    "English memory2 with shared preview",
+    "quiz3 multiple-winner scoring",
+    "relay2 pointer drawing and inherited-line protection",
+    "team3 correct/wrong/rotation",
+    "telephone result reload and museum metadata",
+    "shared preview replay and abort"
+  ],
+  "limitations": [
+    "Most count-matrix canvases submitted blank; meaningful drawings covered separate flows",
+    "Timed matrix verified setting; only memory30s explicitly waited through drawing expiry",
+    "Native mobile touch and OS share completion not tested"
+  ]
+}

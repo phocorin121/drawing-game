@@ -1,0 +1,351 @@
+{
+  "date": "2026-11-16",
+  "method": "Real UI button/input flows; most matrix drawings blank",
+  "cases": [
+    {
+      "game": "telephone",
+      "players": 2,
+      "timer": false,
+      "clues": 1,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 3,
+      "timer": false,
+      "clues": 2,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 2,
+      "timer": true,
+      "clues": 1,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 3,
+      "timer": true,
+      "clues": 2,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 5,
+      "timer": false,
+      "clues": 4,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 5,
+      "timer": true,
+      "clues": 4,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 10,
+      "timer": false,
+      "clues": 9,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 10,
+      "timer": true,
+      "clues": 9,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 2,
+      "timer": false,
+      "pointsTotal": 20,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 2,
+      "timer": true,
+      "pointsTotal": 20,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 3,
+      "timer": false,
+      "pointsTotal": 30,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 3,
+      "timer": true,
+      "pointsTotal": 30,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 5,
+      "timer": false,
+      "pointsTotal": 50,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 5,
+      "timer": true,
+      "pointsTotal": 50,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 10,
+      "timer": false,
+      "pointsTotal": 100,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 10,
+      "timer": true,
+      "pointsTotal": 100,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 2,
+      "timer": false,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 2,
+      "timer": true,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 3,
+      "timer": false,
+      "awardees": 2,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 3,
+      "timer": true,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 5,
+      "timer": false,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 5,
+      "timer": true,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 10,
+      "timer": false,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 10,
+      "timer": true,
+      "awardees": 1,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 2,
+      "timer": false,
+      "drawings": 4,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 2,
+      "timer": true,
+      "drawings": 4,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 3,
+      "timer": false,
+      "drawings": 6,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 3,
+      "timer": true,
+      "drawings": 6,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 5,
+      "timer": false,
+      "drawings": 10,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 5,
+      "timer": true,
+      "drawings": 10,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 10,
+      "timer": false,
+      "drawings": 20,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 10,
+      "timer": true,
+      "drawings": 20,
+      "finalGuess": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 3,
+      "timer": false,
+      "correctThenWrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 3,
+      "timer": true,
+      "correctThenWrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 5,
+      "timer": false,
+      "correctThenWrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 5,
+      "timer": true,
+      "correctThenWrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 10,
+      "timer": false,
+      "correctThenWrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 10,
+      "timer": true,
+      "correctThenWrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "legacy-memory",
+      "players": 2,
+      "timer": false,
+      "previewHidden": true,
+      "result": "pass"
+    },
+    {
+      "game": "legacy-relay",
+      "players": 2,
+      "timer": false,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 2,
+      "language": "en",
+      "rounds": 2,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "players": 2,
+      "language": "en",
+      "tie": true,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 2,
+      "language": "en",
+      "closeOnly": true,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 3,
+      "language": "en",
+      "clues": 2,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "players": 3,
+      "language": "en",
+      "wrong": true,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 2,
+      "rounds": 1,
+      "actualPointerDrawing": true,
+      "intentionalWrongGuess": true,
+      "firstChangedDrawing": 1,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 2,
+      "rounds": 3,
+      "repeatedOwnWordRejected": true,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "players": 2,
+      "timer": false,
+      "clues": 1,
+      "result": "pass"
+    }
+  ]
+}

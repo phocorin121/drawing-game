@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-16",
+  "browser": "Codex in-app browser (Chromium)",
+  "english": [
+    {
+      "game": "guess",
+      "players": 3,
+      "timer": 90,
+      "checks": "10/10/5 scoring, final ranking, restored 90s replay",
+      "passed": true
+    },
+    {
+      "game": "relay",
+      "players": 3,
+      "timer": 0,
+      "checks": "pointer drawing, prior strokes protected, artwork export",
+      "passed": true
+    },
+    {
+      "game": "team",
+      "players": 3,
+      "timer": 0,
+      "checks": "keyboard card selection, selected guesser, correct/incorrect, guesser rotation",
+      "passed": true
+    },
+    {
+      "game": "memory",
+      "players": 2,
+      "timer": 90,
+      "checks": "actual 10-second reference, hidden before drawing, reference + both results",
+      "passed": true
+    },
+    {
+      "game": "telephone",
+      "players": 2,
+      "timer": 0,
+      "checks": "previous drawing only, original prompt survives reload, no-timer replay",
+      "passed": true
+    }
+  ],
+  "japanese": [
+    "guess",
+    "telephone",
+    "relay",
+    "memory",
+    "team"
+  ],
+  "viewports": [
+    320,
+    390,
+    768,
+    "default"
+  ],
+  "museumWorks": 57
+}

@@ -1,0 +1,6 @@
+{
+  "name": "draw-guess-party",
+  "version": "17.1.0",
+  "private": true,
+  "scripts": {"start":"node serve.cjs", "test":"node --test tests/*.test.cjs", "check":"node --check party.js"}
+}
