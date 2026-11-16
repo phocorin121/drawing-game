@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-16",
+  "cases": [
+    {
+      "variant": "memory",
+      "difficulty": "かんたん",
+      "players": 2,
+      "timer": false,
+      "type": "single-path",
+      "automaticHide": true,
+      "result": "pass"
+    },
+    {
+      "variant": "memory",
+      "difficulty": "ふつう",
+      "players": 2,
+      "timer": 30,
+      "type": "illustration",
+      "automaticHide": true,
+      "result": "pass"
+    },
+    {
+      "variant": "memory",
+      "difficulty": "むずかしい",
+      "players": 2,
+      "timer": false,
+      "type": "photo",
+      "automaticHide": true,
+      "referenceAbsentWhileDrawing": true,
+      "result": "pass"
+    },
+    {
+      "variant": "contest",
+      "difficulty": "かんたん",
+      "players": 2,
+      "type": "single-path",
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "variant": "contest",
+      "difficulty": "ふつう",
+      "players": 2,
+      "type": "illustration",
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "variant": "contest",
+      "difficulty": "むずかしい",
+      "players": 2,
+      "type": "photo",
+      "result": "pass"
+    }
+  ],
+  "additional": {
+    "savedPhotoRestored": true,
+    "replayFreshPhoto": true,
+    "abort": true,
+    "englishSettings": true,
+    "consoleWarningsAndErrors": 0
+  },
+  "scope": "UI progression with blank drawing canvases; the 30-second drawing setting was checked and ended manually."
+}

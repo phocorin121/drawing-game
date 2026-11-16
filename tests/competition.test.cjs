@@ -61,3 +61,31 @@ test('actual challenge start guard rejects 2 players and accepts only the suppor
     vm.runInContext(startCode,context);await context.start();assert.equal(starts,count>=3&&count<=10?1:0);assert.equal(notices.length,count>=3&&count<=10?0:1);
   }
 });
+function referenceFlowFixture(variant,level){
+  const settings={classList:{contains:()=>false}},difficulty={value:level};let illustrationCalls=0;
+  const context=vm.createContext({mode:'memory',activeVariant:variant,referenceBusy:false,referenceRequest:0,preparedContestReference:null,contestReferenceMeta:null,referenceLoadError:{hidden:true},ContestReferences:references,chooseReference:items=>items[0],loadPhotoReference:async()=> 'data:image/jpeg;base64,cGhvdG8=',competitionBase:{makeMemoryExample:()=>{illustrationCalls++;return 'data:image/svg+xml,normal';}},$:id=>id==='difficulty'?difficulty:settings,setReferenceBusy:value=>context.referenceBusy=value,ui:ja=>ja,notice:()=>{}});
+  vm.runInContext(source.slice(source.indexOf('async function prepareContestReference'),source.indexOf('updateDifficultyHelp=function()')),context);
+  return {context,illustrationCalls:()=>illustrationCalls};
+}
+test('reference drawing and shared-memory games prepare the same reference types before starting',async()=>{
+  for(const level of ['かんたん','ふつう','むずかしい']){
+    const prepared=[];
+    for(const variant of ['contest','memory']){
+      const f=referenceFlowFixture(variant,level);let started=false;
+      await f.context.runWithContestReference(()=>{assert.ok(f.context.preparedContestReference);assert.equal(f.context.referenceBusy,true);started=true;},true);
+      assert.equal(started,true);assert.equal(f.context.referenceBusy,false);
+      const reference=f.context.preparedContestReference;
+      assert.equal(reference.meta.type,level==='かんたん'?'single-path':level==='むずかしい'?'photo':'illustration');
+      assert.equal(f.context.makeMemoryExample(),reference.dataUrl);assert.equal(f.illustrationCalls(),level==='ふつう'?1:0);
+      prepared.push(JSON.stringify(reference));
+    }
+    assert.equal(prepared[0],prepared[1]);
+  }
+});
+test('switching the game style during a pending photo load does not start the previous game',async()=>{
+  const f=referenceFlowFixture('memory','むずかしい');let ready,starts=0;
+  f.context.loadPhotoReference=()=>new Promise(resolve=>{ready=resolve;});
+  const pending=f.context.runWithContestReference(()=>starts++,true);
+  f.context.activeVariant='contest';ready('data:image/jpeg;base64,cGhvdG8=');await pending;
+  assert.equal(starts,0);assert.equal(f.context.referenceBusy,false);assert.equal(f.context.preparedContestReference,null);
+});

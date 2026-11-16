@@ -4,6 +4,7 @@ const competitionBase={start,playAgain,show,handoff,results,openCanvas,makeMemor
 let telephoneMatch=null, preparedContestReference=null, contestReferenceMeta=null;
 let referenceRequest=0, referenceBusy=false;
 const photoCache=new Map(), lastReferenceByLevel=new Map();
+$('memoryExample').alt=ui('全員で記憶するお手本','Reference for everyone to memorize');
 const startControl=$('settings').querySelector('button[onclick="start()"]');
 const referenceLoadError=ruleNode('p',undefined,'rule-error');referenceLoadError.id='referenceLoadError';referenceLoadError.hidden=true;referenceLoadError.setAttribute('role','alert');startControl.before(referenceLoadError);
 const teamMinimumNotice=ruleNode('p',ui('3〜10人専用です。描く人が2人以上、回答者が1人必要です。','For 3–10 players: at least two artists and one guesser.'),'team-minimum-notice');teamMinimumNotice.id='teamMinimumNotice';teamMinimumNotice.hidden=true;$('modeDescription').after(teamMinimumNotice);
@@ -14,7 +15,7 @@ function telephoneSetupHelp(){
 }
 function competitionModeDescription(){
   if(mode==='telephone')$('modeDescription').textContent=ui('最後の人が全員の絵を見て回答し、正解10点・惜しい5点。役割を交代し、全員が1回回答したら合計点で勝負します。','The final guesser uses all drawings. Correct earns 10, close earns 5. Rotate roles until everyone has guessed once, then compare total scores.');
-  if(mode==='memory')$('modeDescription').textContent=isContest()?ui('全員が同じお手本を見ながら1枚ずつ描きます。最も似た作品をみんなで選び10点。簡単は一筆の形、普通はイラスト、難しいは実写です。','Everyone draws while looking at the same reference. Pick the closest match for 10 points. Easy uses single-line shapes, Normal uses illustrations, Hard uses real photos.'):ui('全員で一度だけ10秒見て覚え、お手本を隠したあと順番に記憶だけで描きます。最後に見比べる、得点なしの遊び方です。','Everyone studies one reference together for 10 seconds. Hide it, then take turns drawing from memory. Compare at the end; no points.');
+  if(mode==='memory')$('modeDescription').textContent=(isContest()?ui('全員が同じお手本を見ながら1枚ずつ描きます。最も似た作品をみんなで選び10点。','Everyone draws while looking at the same reference. Pick the closest match for 10 points. '):ui('全員で一度だけ10秒見て覚え、お手本を隠したあと順番に記憶だけで描きます。最後に見比べる、得点なしの遊び方です。','Everyone studies one reference together for 10 seconds. Hide it, then take turns drawing from memory. Compare at the end; no points. '))+ui('どちらの遊び方も、簡単は一筆の形、普通はイラスト、難しいは実写です。','Both ways to play use single-line shapes on Easy, illustrations on Normal, and real photos on Hard.');
   if(mode==='relay')$('modeDescription').textContent=isChain()?ui('同じ人が前の絵の答えを文字で入力し、次の言葉を新しい絵にします。最後に絵と言葉を公開して、どこで変わったか楽しみます。','The same player names the previous picture, then draws the next word on a fresh canvas. Reveal the pictures and words at the end to find what changed.'):ui('全員で1枚の絵に順番に描き足します。前の人の線は消さず、完成作品を楽しむ得点なしの遊び方です。','Take turns adding to one shared canvas. Earlier strokes stay. Enjoy the finished work together; no points.');
 }
 $('count').addEventListener('change',telephoneSetupHelp);
@@ -42,19 +43,19 @@ async function prepareContestReference(level){
 function referenceDescription(meta){return meta?.type==='single-path'?ui('簡単：一筆で描ける形','Easy: a single-line shape'):meta?.type==='photo'?ui('難しい：実写のお手本','Hard: a real photograph'):ui('普通：イラストのお手本','Normal: an illustrated reference');}
 async function runWithContestReference(action,needsSettings){
   if(referenceBusy)return;
-  if(!isContest()){preparedContestReference=null;contestReferenceMeta=null;action();return;}
-  const token=++referenceRequest,level=$('difficulty').value;referenceLoadError.hidden=true;setReferenceBusy(true);
+  if(mode!=='memory'){preparedContestReference=null;contestReferenceMeta=null;action();return;}
+  const token=++referenceRequest,level=$('difficulty').value,variant=activeVariant;referenceLoadError.hidden=true;setReferenceBusy(true);
   try{
     const prepared=await prepareContestReference(level);
-    if(token!==referenceRequest||!isContest()||$('difficulty').value!==level||(needsSettings&&$('settings').classList.contains('hide')))return;
+    if(token!==referenceRequest||mode!=='memory'||activeVariant!==variant||$('difficulty').value!==level||(needsSettings&&$('settings').classList.contains('hide')))return;
     preparedContestReference=prepared;contestReferenceMeta=prepared.meta;action();
   }catch{
     if(token===referenceRequest){referenceLoadError.textContent=needsSettings?ui('実写のお手本を準備できませんでした。もう一度「ゲーム開始」を押してください。','The photo could not load. Press Let’s play! to try again.'):ui('実写のお手本を準備できませんでした。「もう一度遊ぶ」で再試行できます。','The photo could not load. Press Play again to retry.');referenceLoadError.hidden=false;notice(referenceLoadError.textContent,true);}
   }finally{if(token===referenceRequest)setReferenceBusy(false);}
 }
-makeMemoryExample=function(){return isContest()&&preparedContestReference?preparedContestReference.dataUrl:competitionBase.makeMemoryExample();};
+makeMemoryExample=function(){return mode==='memory'&&preparedContestReference?preparedContestReference.dataUrl:competitionBase.makeMemoryExample();};
 updateDifficultyHelp=function(){
-  if(isContest()){$('difficultyHelp').textContent=$('difficulty').value==='かんたん'?ui('簡単：一筆書きで描けるシンプルな形。何度描き直してもOK。','Easy: simple shapes you can draw in one line. Retries are welcome.'):$('difficulty').value==='むずかしい'?ui('難しい：実在するものの写真を見て描きます。','Hard: draw a real object from a photograph.'):ui('普通：今までのカラフルなイラストを見て描きます。','Normal: draw from the familiar colorful illustrations.');return;}
+  if(mode==='memory'){$('difficultyHelp').textContent=$('difficulty').value==='かんたん'?ui('簡単：一筆書きで描けるシンプルな形。何度描き直してもOK。','Easy: simple shapes you can draw in one line. Retries are welcome.'):$('difficulty').value==='むずかしい'?ui('難しい：実在するものの写真がお手本です。','Hard: the reference is a photograph of a real object.'):ui('普通：今までのカラフルなイラストがお手本です。','Normal: the reference is a familiar colorful illustration.');return;}
   competitionBase.updateDifficultyHelp();
 };
 const previousCompetitionSetup=setup;
@@ -125,7 +126,7 @@ results=function(){
     const hasNext=telephoneMatch.round+1<telephoneMatch.total;phoneNextButton.hidden=!hasNext;originalReplayControl.hidden=hasNext;
     if(hasNext)phoneNextButton.textContent=ui('次の問題へ ','Next round ')+(telephoneMatch.round+2)+' / '+telephoneMatch.total;
   }
-  if(isContest()&&contestReferenceMeta){const caption=ruleNode('div',undefined,'reference-result-caption');appendReferenceCredit(caption,contestReferenceMeta);$('history').prepend(caption);}
+  if(mode==='memory'&&contestReferenceMeta){const caption=ruleNode('div',undefined,'reference-result-caption');appendReferenceCredit(caption,contestReferenceMeta);$('history').prepend(caption);}
 };
 handoff=function(){
   competitionBase.handoff();
@@ -136,9 +137,9 @@ show=function(screen){
   referenceCredit.hidden=true;phoneNextButton.hidden=true;originalReplayControl.hidden=false;
   competitionBase.show(screen);
 };
-partyResultMetadata=function(){return {...competitionBase.partyResultMetadata(),version:3,...(mode==='telephone'&&telephoneMatch?{telephoneMatch:JSON.parse(JSON.stringify(telephoneMatch))}:{}),...(isContest()&&contestReferenceMeta?{reference:{...contestReferenceMeta}}:{})};};
+partyResultMetadata=function(){return {...competitionBase.partyResultMetadata(),version:3,...(mode==='telephone'&&telephoneMatch?{telephoneMatch:JSON.parse(JSON.stringify(telephoneMatch))}:{}),...(mode==='memory'&&contestReferenceMeta?{reference:{...contestReferenceMeta}}:{})};};
 restoreLastResult=function(data){
-  competitionBase.restoreLastResult(data);telephoneMatch=mode==='telephone'?PartyRules.restoreTelephoneMatch(data.party?.telephoneMatch):null;contestReferenceMeta=isContest()?data.party?.reference||null:null;preparedContestReference=null;
+  competitionBase.restoreLastResult(data);telephoneMatch=mode==='telephone'?PartyRules.restoreTelephoneMatch(data.party?.telephoneMatch):null;contestReferenceMeta=mode==='memory'?data.party?.reference||null:null;preparedContestReference=null;
   if(contestReferenceMeta?.id&&contestReferenceMeta.difficulty)lastReferenceByLevel.set(contestReferenceMeta.difficulty,contestReferenceMeta.id);
 };
 openArt=function(id){
