@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-16",
+  "cases": [
+    {
+      "game": "contest",
+      "difficulty": "hard",
+      "players": 2,
+      "actualPointerDrawing": true,
+      "samePhotoForAll": true,
+      "saveReload": true,
+      "replayFreshReference": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "かんたん",
+      "players": 2,
+      "timer": false,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "かんたん",
+      "players": 2,
+      "timer": true,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "ふつう",
+      "players": 2,
+      "timer": false,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "ふつう",
+      "players": 2,
+      "timer": true,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "むずかしい",
+      "players": 2,
+      "timer": false,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "むずかしい",
+      "players": 2,
+      "timer": true,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "かんたん",
+      "players": 3,
+      "timer": false,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "ふつう",
+      "players": 5,
+      "timer": true,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "むずかしい",
+      "players": 10,
+      "timer": false,
+      "sameReferenceForAll": true,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 2,
+      "timer": false,
+      "rounds": 2,
+      "uniqueGuessers": 2,
+      "totalPoints": 5,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 2,
+      "timer": true,
+      "rounds": 2,
+      "uniqueGuessers": 2,
+      "totalPoints": 5,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 3,
+      "timer": false,
+      "rounds": 3,
+      "uniqueGuessers": 3,
+      "totalPoints": 15,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 3,
+      "timer": true,
+      "rounds": 3,
+      "uniqueGuessers": 3,
+      "totalPoints": 15,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 5,
+      "timer": false,
+      "rounds": 5,
+      "uniqueGuessers": 5,
+      "totalPoints": 20,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 5,
+      "timer": true,
+      "rounds": 5,
+      "uniqueGuessers": 5,
+      "totalPoints": 20,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 10,
+      "timer": false,
+      "rounds": 10,
+      "uniqueGuessers": 10,
+      "totalPoints": 45,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 10,
+      "timer": true,
+      "rounds": 10,
+      "uniqueGuessers": 10,
+      "totalPoints": 45,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "twoPlayerSelectionDisabled": true,
+      "players": 3,
+      "result": "pass"
+    },
+    {
+      "game": "telephone-points",
+      "players": 2,
+      "language": "en",
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "かんたん",
+      "players": 2,
+      "language": "en",
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "ふつう",
+      "players": 2,
+      "language": "en",
+      "result": "pass"
+    },
+    {
+      "game": "contest",
+      "difficulty": "むずかしい",
+      "players": 2,
+      "language": "en",
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "players": 2,
+      "result": "pass"
+    },
+    {
+      "game": "picture-chain",
+      "players": 2,
+      "result": "pass"
+    },
+    {
+      "game": "legacy-relay",
+      "players": 2,
+      "result": "pass"
+    },
+    {
+      "game": "legacy-memory",
+      "players": 2,
+      "timer": false,
+      "result": "pass"
+    }
+  ]
+}
