@@ -28,10 +28,11 @@ node serve.cjs
 
 ```sh
 node --check party.js
-node --test tests/storage.test.cjs tests/restore.test.cjs tests/telephone-prompt.test.cjs tests/game-flow.test.cjs tests/party-rules.test.cjs tests/prompts-time.test.cjs tests/competition.test.cjs
+node --test tests/*.test.cjs
 ```
 
-最新の簡単のお手本は [qa/easy-objects-2026-11-16.md](qa/easy-objects-2026-11-16.md)。[6種類の一覧](qa/easy-reference-preview.html)も確認できます。
+最新の修正・APK作成記録は [qa/apk-2026-11-17.md](qa/apk-2026-11-17.md)。
+簡単のお手本は [qa/easy-objects-2026-11-16.md](qa/easy-objects-2026-11-16.md)。[6種類の一覧](qa/easy-reference-preview.html)も確認できます。
 お手本の共通化は [qa/shared-references-2026-11-16.md](qa/shared-references-2026-11-16.md)。
 伝言の得点勝負・コンテストの難易度・3〜10人制限の確認は [qa/competition-2026-11-16.md](qa/competition-2026-11-16.md)。
 時間設定・実在のお題・不具合3点の修正記録は [qa/time-prompts-2026-11-16.md](qa/time-prompts-2026-11-16.md)。
@@ -49,4 +50,4 @@ v17と同じ `drawGuessMuseumV1`、`drawGuessTeamBest`、`drawGuessLastResult` �
 保存はブラウザとアクセス先ごとに分かれます。別URLや別ブラウザへ自動的に引き継がれるものではありません。
 PNGの保存とOS共有は端末・ブラウザに依存します。保存リンクと画像長押しの案内を用意しています。
 
-今回はWeb版のみです。Android移植・広告・Google Play公開準備は含みません。
+2026-11-17の依頼により、修正済みWebゲームを同梱したAndroid試用APKも追加しました。[Androidのビルド手順](android/README.md)。Android Studioを開かず、コマンドでビルドします。広告・Google Play公開準備は含みません。

@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'jp.phocorin.drawguessparty'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'jp.phocorin.drawguessparty'
+        minSdk 26
+        targetSdk 35
+        versionCode 18
+        versionName '0.18.0-preview'
+        testInstrumentationRunner 'jp.phocorin.drawguessparty.WebSmokeInstrumentation'
+    }
+    sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('generated/webAssets')] } }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+    constraints { implementation 'org.jetbrains.kotlin:kotlin-stdlib-common:2.0.21' }
+}
+def syncWebAssets = tasks.register('syncWebAssets', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', '*.js', 'party.css', 'assets/references/*.jpg', 'assets/references/CREDITS.md'
+        exclude 'upgrade.cjs', 'serve.cjs'
+    }
+    from(rootProject.file('web'))
+    into(layout.buildDirectory.dir('generated/webAssets'))
+    doLast {
+        def page = new File(destinationDir, 'index.html')
+        def html = page.getText('UTF-8')
+        def adapter = '<script src="android-bridge.js"></script>'
+        // v17 closes </html> without an explicit </body>.
+        html = html.contains('</body>') ? html.replace('</body>', adapter + '</body>')
+                : html.contains('</html>') ? html.replace('</html>', adapter + '</html>') : html + adapter
+        page.setText(html, 'UTF-8')
+    }
+}
+tasks.named('preBuild').configure { dependsOn(syncWebAssets) }

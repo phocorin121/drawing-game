@@ -107,6 +107,7 @@ const phoneNextButton=ruleButton('',nextTelephoneRound);phoneNextButton.id='tele
 const originalReplayControl=$('results').querySelector('[onclick="playAgain()"]');originalReplayControl.before(phoneNextButton);
 function nextTelephoneRound(){
   if(mode!=='telephone'||$('results').classList.contains('hide')||!telephoneMatch||!PartyRules.nextTelephoneRound(telephoneMatch))return;
+  viewingSavedRules=false;
   resetDrawing();players=telephoneMatch.order.map(i=>telephoneMatch.roster[i]);scores=telephoneMatch.order.map(i=>telephoneMatch.scores[i]);
   turn=0;steps=[];relayStrokes=[];prompt=randomPrompt();telephoneGuessSubmitted=false;handoff();
 }
@@ -117,7 +118,7 @@ function telephoneScoreboard(area,match){
   for(const round of match.history)area.append(userNode('p',ui('問題 ','Round ')+round.round+': '+match.roster[round.answerer]+' / '+displayPrompt(round.prompt)+' → '+round.answer+' / '+round.points+ui('点',' pts')));
 }
 results=function(){
-  if(mode==='telephone'&&telephoneMatch&&!telephoneMatch.judged&&!viewingSavedRules){openTelephoneJudging();return;}
+  if(mode==='telephone'&&telephoneMatch&&!telephoneMatch.judged){openTelephoneJudging();return;}
   competitionBase.results();
   if($('results').classList.contains('hide'))return;
   if(mode==='telephone'&&telephoneMatch){
@@ -148,6 +149,7 @@ openArt=function(id){
   const match=PartyRules.restoreTelephoneMatch(art?.party?.telephoneMatch);if(match){const board=ruleNode('div',undefined,'telephone-scoreboard');telephoneScoreboard(board,match);$('artStages').prepend(board);}
 };
 partyShareLines=function(){
+  if(mode==='guess')return players.map((name,i)=>name+': '+scores[i]+ui('点',' pts'));
   if(mode==='telephone'&&telephoneMatch)return [ui('問題 ','Round ')+(telephoneMatch.round+1)+'/'+telephoneMatch.total,ui('お題：','Original: ')+displayPrompt(prompt),ui('答え：','Guess: ')+(finalTelephoneGuess(steps)?.value||''),...telephoneMatch.roster.map((name,i)=>name+': '+telephoneMatch.scores[i]+ui('点',' pts'))];
   return competitionBase.partyShareLines();
 };

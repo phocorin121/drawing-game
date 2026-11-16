@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Draw &amp; Guess Party</string>
+    <string name="saved">Image saved</string>
+    <string name="save_failed">Could not save or share the image. Please try again.</string>
+    <string name="busy">Finish the current image action first.</string>
+    <string name="share_title">Share your artwork</string>
+</resources>

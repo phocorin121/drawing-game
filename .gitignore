@@ -1,3 +1,9 @@
 node_modules/
 upgrade.cjs
 qa/screenshots/
+android/.gradle/
+android/.gradle-user/
+android/local.properties
+android/**/build/
+dist/
+qa/*.log
