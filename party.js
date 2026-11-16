@@ -30,7 +30,7 @@ teamJudge=function(correct){if(teamJudged)return;originalTeamJudge(correct);if(c
 const originalScore=score;
 score=function(winners){if($('answer').classList.contains('hide'))return;originalScore(winners);if(winners.length){tone('win');celebrate()}};
 const originalRevealStage=revealStage;
-revealStage=function(){originalRevealStage();if(mode==='telephone'&&turn>0){$('reveal').querySelector('h2').textContent=ui('直前の絵を見て覚えよう','Study the previous drawing');$('reveal').querySelector('p').textContent=ui('前の人の絵だけを見て描き直そう。元のお題は最後まで秘密！','Copy only the previous drawing. The original prompt stays secret!')}else{$('reveal').querySelector('h2').textContent=ui('秘密のお題','Secret prompt');$('reveal').querySelector('p').textContent=ui('ボタンをタップするとお題を表示・非表示にできます。','Tap below to reveal or hide the secret.')}};
+revealStage=function(){originalRevealStage();if(mode==='telephone'&&turn>0){$('reveal').querySelector('h2').textContent=ui('直前の絵を見て覚えよう','Study the previous drawing');$('reveal').querySelector('p').textContent=ui('前の人の絵だけを見て描き直そう。元のお題は最後まで秘密！','Copy only the previous drawing. The original prompt stays secret!')}else{$('reveal').querySelector('h2').textContent=ui('秘密のお題','Secret prompt');$('reveal').querySelector('p').textContent=ui('ボタンをタップするとお題を表示・非表示にできます。','Tap below to reveal or hide the secret.')}if(mode==='telephone'&&turn===0){promptVisible=true;reveal();hold.textContent=ui('お題を隠す','Hide the secret');$('reveal').querySelector('h2').textContent=ui('最初の文字のお題','Your starting prompt');$('reveal').querySelector('p').textContent=ui('このお題を絵にしてください。ほかの人には見せないでください。','Draw this prompt. Keep it hidden from the other players.')}};
 const originalResults=results;
 results=function(){originalResults();resume.hidden=!readSetting('drawGuessLastResult','');if(mode==='telephone'){const label=document.createElement('h3');label.textContent=prompt?ui('最初のお題：','Original prompt: ')+(locale==='ja'?prompt:(english[prompt]||prompt)):ui('以前の保存データにはお題が含まれていません','The original prompt wasn’t included in this older save.');$('history').prepend(label)}document.querySelectorAll('#history img').forEach(img=>{img.alt||=ui('完成作品','Finished artwork')});if(mode==='memory'&&!memoryExampleUrl){$('history').querySelector('img')?.parentElement.remove();const note=document.createElement('p');note.textContent=ui('以前の保存データにはお手本が含まれていません','The reference wasn’t included in this older save.');$('history').prepend(note)}};
 const originalShareResult=shareResult;
@@ -111,3 +111,10 @@ if(locale!=='ja'){document.documentElement.lang='en';document.title='Draw & Gues
 window.addEventListener('pagehide',resetDrawing);
 
 if(locale!=='ja'){ $('eraserButton').setAttribute('aria-label','Eraser'); $('clearConfirm').setAttribute('aria-label','Confirm clear'); $('memoryExample').alt='Reference illustration to memorize'; $('answerImage').alt='Finished drawing'; }
+
+// The first artist must be able to read the word while drawing. Clear it before passing.
+const telephoneWordPrompt=document.createElement('p');telephoneWordPrompt.id='telephoneWordPrompt';telephoneWordPrompt.hidden=true;canvas.before(telephoneWordPrompt);
+const telephonePromptCanvas=openCanvas;
+openCanvas=function(){telephonePromptCanvas();const visible=mode==='telephone'&&turn===0&&!$('draw').classList.contains('hide');telephoneWordPrompt.hidden=!visible;telephoneWordPrompt.textContent=visible?ui('お題：','Prompt: ')+(locale==='ja'?prompt:(english[prompt]||prompt)):''};
+const telephonePromptShow=show;
+show=function(screen){if(screen!=='draw'){telephoneWordPrompt.hidden=true;telephoneWordPrompt.textContent=''}telephonePromptShow(screen)};

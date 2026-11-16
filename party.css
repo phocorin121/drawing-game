@@ -12,3 +12,4 @@ main{width:100%}.hero-copy{min-width:0}
 @media(max-width:350px){.home-hero{padding:22px 16px 0}.hero-art{margin-top:-7px}.wordmark{font-size:10px}.preferences button,.preferences select{padding:6px;font-size:10px}.gameChoice,.gameChoice:nth-child(2){grid-template-columns:1fr 85px;padding-left:14px;padding-right:14px}.gameChoice .illustration{width:85px;height:85px}.gameChoice button,.gameChoice:nth-child(2) button{font-size:19px}.card-kicker{font-size:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.confetti{display:none}}
 @media(max-width:560px){.hero-art{margin-top:5px}.home-hero h1{font-size:clamp(48px,15.5vw,76px)}}
+#telephoneWordPrompt{font-size:18px;font-weight:900;text-align:center;overflow-wrap:anywhere;color:#291b47;background:#fff2bb;border:2px solid #e5bd48;border-radius:14px;padding:12px;margin:10px 0 14px}
