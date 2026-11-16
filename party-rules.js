@@ -29,6 +29,30 @@ const roundsLabel=ruleNode('label',ui('描く回数（1人あたり）','Drawing
 const roundsSelect=ruleNode('select');roundsSelect.id='chainRounds';
 for(const n of [1,2,3]) {const o=ruleNode('option',String(n));o.value=String(n);roundsSelect.append(o);}roundsSelect.value='2';roundsLabel.append(roundsSelect);
 const variantDescription=ruleNode('p');variantBox.append(variantLabel,roundsLabel,variantDescription);$('modeDescription').after(variantBox);
+// Keep the time choice above the player-name list, including the 10-player layout.
+const drawingTimePanel=document.querySelector('.time-settings');variantBox.after(drawingTimePanel);
+drawingTimePanel.setAttribute('role','group');drawingTimePanel.setAttribute('aria-label',ui('描画の時間制限','Drawing time limit'));
+drawingTimePanel.querySelector('b').textContent=ui('描画の時間制限','Drawing time limit');
+const drawingTimeSummary=ruleNode('p',undefined,'time-choice-summary');drawingTimeSummary.id='timeChoiceSummary';drawingTimeSummary.setAttribute('aria-live','polite');
+const drawingTimeHelp=ruleNode('p',undefined,'time-choice-help');drawingTimePanel.append(drawingTimeSummary,drawingTimeHelp);
+const handoffTime=ruleNode('p',undefined,'time-choice-summary');handoffTime.id='handoffTime';$('handoff').querySelector('p').after(handoffTime);
+let drawingTimePreferences={};try{const saved=JSON.parse(readSetting('drawGuessTimeSettingsV1','{}'));if(saved&&typeof saved==='object'&&!Array.isArray(saved))drawingTimePreferences=saved;}catch{/* Invalid preferences must not prevent a game. */}
+function describeDrawingTime(value){return value===0?ui('時間制限なし・自分で終了','No time limit · finish when ready'):ui('1人の描画時間：','Drawing time per player: ')+value+ui('秒',' seconds');}
+function updateDrawingTimeSummary(){
+  const value=document.querySelector('input[name=timeMode]:checked').value==='off'?0:Number($('duration').value);
+  drawingTimeSummary.textContent=describeDrawingTime(value);
+  drawingTimeHelp.textContent=activeVariant==='memory'?ui('描く時間の設定です。お手本を見る10秒は、記憶ゲームのルールとして固定です。','This sets drawing time. The memory game’s 10-second reference preview stays fixed.'):ui('入力・回答・採点の時間は数えません。各ゲームの設定を保存します。','Typing, guessing and judging are not timed. Each game remembers its setting.');
+}
+function loadDrawingTimePreference(){
+  const value=PartyRules.timeSetting(drawingTimePreferences[activeVariant]);
+  document.querySelector('input[name=timeMode][value="'+(value?'on':'off')+'"]').checked=true;
+  $('duration').value=String(value||60);updateTimeSettings();updateDrawingTimeSummary();
+}
+function saveDrawingTimePreference(){
+  drawingTimePreferences[activeVariant]=document.querySelector('input[name=timeMode]:checked').value==='off'?0:Number($('duration').value);
+  safeStore('drawGuessTimeSettingsV1',JSON.stringify(drawingTimePreferences));updateDrawingTimeSummary();
+}
+document.querySelectorAll('input[name=timeMode]').forEach(input=>input.addEventListener('change',saveDrawingTimePreference));$('duration').addEventListener('change',saveDrawingTimePreference);
 function configureVariant() {
   activeVariant=variantSelect.value;
   roundsLabel.hidden=!isChain();
@@ -39,6 +63,7 @@ function configureVariant() {
   $('difficulty').parentElement.hidden=isChain();
   $('settings').querySelector('h2').textContent=mode==='relay' ? (isChain()?ui('絵しりとり','Picture Chain'):ui('お絵描きリレー','Drawing Relay'))
     : mode==='memory' ? (isContest()?ui('お絵描きコンテスト','Sketch Showdown'):ui('記憶でお絵描き','Memory Sketch')) : ui(...screenTitles[mode]);
+  loadDrawingTimePreference();
 }
 variantSelect.onchange=configureVariant;
 setup=function(game) {
@@ -52,6 +77,8 @@ setup=function(game) {
   if(['relay','memory'].includes(game)){variantSelect.value=activeVariant;configureVariant();}
   else {$('difficulty').parentElement.hidden=false;if(game==='guess')$('modeDescription').textContent=ui('正解10点・惜しい5点・不正解0点。誰かが得点すれば描いた人も5点。みんなの回答後にお題を確認して採点します。','Correct: 10. Close: 5. Miss: 0. The artist earns 5 if anyone scores. Let everyone guess, then reveal the prompt and judge together.');}
   if(game==='telephone')$('modeDescription').textContent=ui('絵でお題をつなぎ、最後の回答者が全員の絵を見て元のお題を当てます。回答までは文字のお題を公開しません。','Pass the prompt through drawings. The final guesser sees every drawing to guess the original word. The word stays secret until the answer is locked in.');
+  updateDifficultyHelp();
+  loadDrawingTimePreference();
 };
 
 const allTelephonePictures=ruleNode('div',undefined,'received-gallery');allTelephonePictures.id='telephoneAllPictures';$('telephoneGuessImage').before(allTelephonePictures);
@@ -103,6 +130,7 @@ start=function(){if($('settings').classList.contains('hide'))return;if(['relay',
 playAgain=function(){resetPartyRound();rulesBase.playAgain();};
 handoff=function(){
   rulesBase.handoff();
+  handoffTime.textContent=describeDrawingTime(seconds);
   if(isChain()){
     const count=drawingsNow().length;turn=PartyRules.chainSeat(count,players.length);
     $('handoffTitle').textContent=players[turn]+nameSeparator()+(count===chainLimit()?ui('最後の絵に答える番','guess the final picture'):ui('答えてから描く番','guess, then draw'));
@@ -187,7 +215,7 @@ score=function(correct,close=[]){
   scores=PartyRules.quizScores(scores,turn,grades);
   steps.at(-1).judgements=[...grades];
   steps.at(-1).winner=players.map((p,i)=>i!==turn&&grades[i]?p+' '+grades[i]+ui('点',' pts'):'').filter(Boolean).join(' / ')||ui('得点者なし','No points this turn');
-  turn++;tone('win');if(turn<players.length){prompt=randomPrompt();handoff();}else results();
+  turn++;if(grades.some((grade,i)=>i!==turn-1&&grade>0))tone('win');if(turn<players.length){prompt=randomPrompt();handoff();}else results();
 };
 function openContestJudging(){
   show('contestJudge');contestChoices.replaceChildren();contestError.hidden=true;contestWinners=[];
@@ -226,7 +254,13 @@ restoreLastResult=function(data){
   rulesBase.restoreLastResult(data);const meta=data.party||{};chainLanguage=meta.language||locale;
   activeVariant=meta.variant||(mode==='relay'?'relay-art':mode==='memory'?'memory':mode);
   chainRounds=[1,2,3].includes(meta.chainRounds)?meta.chainRounds:2;chainFinal=meta.chainFinal||null;contestWinners=Array.isArray(meta.contestWinners)?meta.contestWinners:[];contestJudged=!!meta.contestJudged;partySessionId=meta.sessionId||'';viewingSavedRules=true;roundsSelect.value=String(chainRounds);
+  updateDrawingTimeSummary();
 };
+function representativeArtwork(art){if(art?.party?.variant==='contest'&&art.stages?.length){const index=PartyRules.artworkIndex(art.party,art.stages.length);return {...art,image:art.stages[index].image};}return art;}
+const savedFrameExport=saveFramed;
+saveFramed=function(art){return savedFrameExport(representativeArtwork(art));};
+const savedMuseumView=openMuseum;
+openMuseum=function(){savedMuseumView();const records=getMuseum();$('museumList').querySelectorAll('article').forEach((card,i)=>{const art=representativeArtwork(records[i]);if(art?.image)card.querySelector('img').src=art.image;});};
 openArt=function(id){
   rulesBase.openArt(id);const art=getMuseum().find(a=>a.id===id);if(!art?.party)return;
   if(art.party.variant==='word-chain'){

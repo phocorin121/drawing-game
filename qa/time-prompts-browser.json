@@ -1,0 +1,209 @@
+{
+  "date": "2026-11-16",
+  "cases": [
+    {
+      "game": "telephone",
+      "variant": "telephone",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "telephone",
+      "variant": "telephone",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "variant": "guess",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし",
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "guess",
+      "variant": "guess",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒",
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "variant": "team",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし",
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "team",
+      "variant": "team",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒",
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "relay",
+      "variant": "word-chain",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし",
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "relay",
+      "variant": "word-chain",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒",
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "memory",
+      "variant": "contest",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし",
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "memory",
+      "variant": "contest",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒",
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "relay",
+      "variant": "relay-art",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし",
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "relay",
+      "variant": "relay-art",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒",
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "memory",
+      "variant": "memory",
+      "seconds": 0,
+      "clocks": [
+        "時間制限なし",
+        "時間制限なし"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    },
+    {
+      "game": "memory",
+      "variant": "memory",
+      "seconds": 30,
+      "clocks": [
+        "残り 30秒",
+        "残り 30秒"
+      ],
+      "settingAboveNames": true,
+      "remembered": true,
+      "result": "pass"
+    }
+  ],
+  "extras": {
+    "quiz30SecondsExpired": true,
+    "unlimitedElapsedMs": 89235,
+    "unlimitedStayedInDrawing": true,
+    "smallKanaMismatchFixed": true,
+    "promptSamples": [
+      {
+        "language": "ja",
+        "level": "かんたん",
+        "word": "ピザ"
+      },
+      {
+        "language": "ja",
+        "level": "ふつう",
+        "word": "歯ブラシ"
+      },
+      {
+        "language": "ja",
+        "level": "むずかしい",
+        "word": "トランペット"
+      },
+      {
+        "language": "en",
+        "level": "かんたん",
+        "word": "Bread"
+      },
+      {
+        "language": "en",
+        "level": "ふつう",
+        "word": "Bus"
+      },
+      {
+        "language": "en",
+        "level": "むずかしい",
+        "word": "Fire truck"
+      }
+    ]
+  }
+}

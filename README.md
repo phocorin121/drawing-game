@@ -18,17 +18,20 @@ node serve.cjs
 ```
 
 ブラウザで `http://127.0.0.1:4173` を開きます。終了は実行したターミナルで Ctrl+C。
-`index.html`・`party.css`・`party.js`・`game-flow.js`・`rules-core.js`・`party-rules.js` を同じ場所に置けば、静的サイトとしても動作します。
+`index.html`・`prompt-catalog.js`・`party.css`・`party.js`・`game-flow.js`・`rules-core.js`・`party-rules.js` を同じ場所に置けば、静的サイトとしても動作します。
 初期表示は英語で、ホーム右上から日本語へ変更できます。効果音の設定も保存されます。
+描画の時間制限は全ゲームで、なし／30秒／60秒／90秒を選べます。設定上部に表示し、遊び方ごとに記憶します。
+自動のお題は実在するもの104種類（かんたん40・ふつう32・むずかしい32）。空想の状況は新しい出題対象から外しています。
 
 ### 確認
 
 ```sh
 node --check party.js
-node --test tests/storage.test.cjs tests/restore.test.cjs tests/telephone-prompt.test.cjs tests/game-flow.test.cjs tests/party-rules.test.cjs
+node --test tests/storage.test.cjs tests/restore.test.cjs tests/telephone-prompt.test.cjs tests/game-flow.test.cjs tests/party-rules.test.cjs tests/prompts-time.test.cjs
 ```
 
-最新の改善案と5ゲームの確認は [qa/party-rules-2026-11-16.md](qa/party-rules-2026-11-16.md)。
+最新の時間設定・実在のお題・不具合3点の修正記録は [qa/time-prompts-2026-11-16.md](qa/time-prompts-2026-11-16.md)。
+前回の改善案と5ゲームの確認は [qa/party-rules-2026-11-16.md](qa/party-rules-2026-11-16.md)。
 前回のルール変更とブラウザ確認は [qa/rules-flow-2026-11-16.md](qa/rules-flow-2026-11-16.md)。
 UI追加改善・確認結果は [qa/revision-2026-11-16.md](qa/revision-2026-11-16.md)。
 最初のブラウザ実操作テスト結果は [qa/verification.md](qa/verification.md)、

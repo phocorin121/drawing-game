@@ -7,7 +7,7 @@ const queueSource=source.slice(source.indexOf('let artworkQueue='),source.indexO
 function fixture(seed=[]){
   const data=new Map([['drawGuessMuseumV1',JSON.stringify(seed)]]),messages=[];
   let fail=false;
-  const context=vm.createContext({locale:'en',players:['Original artist'],memoryExampleUrl:'reference',MUSEUM_KEY:'drawGuessMuseumV1',crypto:{randomUUID:()=>String(Math.random())},Date,Math,JSON,Promise,Array,Error,
+  const context=vm.createContext({PartyRules:require('../rules-core.js'),locale:'en',players:['Original artist'],memoryExampleUrl:'reference',MUSEUM_KEY:'drawGuessMuseumV1',crypto:{randomUUID:()=>String(Math.random())},Date,Math,JSON,Promise,Array,Error,
     ui:(ja,en)=>en,notice:(...args)=>messages.push(args),compressArtworkImage:async x=>x,
     $:()=>({classList:{contains:()=>true}}),openMuseum:()=>{},
     localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(fail)throw Error('QuotaExceededError');data.set(k,v)}}});
@@ -29,4 +29,9 @@ test('new game metadata is snapshotted before replay mutates winner and chain da
   f.context.partyResultMetadata=()=>meta;
   const pending=f.save();meta.chainWords[0].chainWord='next game';meta.chainFinal.value='next answer';meta.contestWinners.push(0);
   await pending;assert.equal(f.read()[0].party.chainWords[0].chainWord,'りんご');assert.equal(f.read()[0].party.chainFinal.value,'とまと');assert.deepEqual(f.read()[0].party.contestWinners,[1]);assert.equal(f.read()[1].id,'v17');
+});
+test('museum cover is the winning artwork and keeps every other player’s stage',async()=>{
+  const f=fixture();f.context.partyResultMetadata=()=>({variant:'contest',contestWinners:[0]});
+  await f.save('memory',[{type:'drawing',player:'A',value:'winner-image'},{type:'drawing',player:'B',value:'last-image'}]);
+  assert.equal(f.read()[0].image,'winner-image');assert.equal(f.read()[0].stages[1].image,'last-image');
 });

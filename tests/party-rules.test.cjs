@@ -28,6 +28,11 @@ test('Japanese chain compares kana readings and normalizes small kana and long m
   assert.equal(R.canFollow('りんご','ごりら','ja'),true);
   assert.equal(R.canFollow('りんご','ねこ','ja'),false);
 });
+test('different Japanese words retain small kana and long vowels in the reveal',()=>{
+  for(const [intended,guess] of [['びょういん','びよういん'],['きゃく','きやく'],['コート','こと']])assert.equal(R.chainSummary([{chainWord:intended}],{value:guess},'ja')[0].changed,true);
+  assert.equal(R.chainSummary([{chainWord:'りんご'}],{value:'リンゴ'},'ja')[0].changed,false);
+  assert.equal(R.nextLetter('','ja'),'');assert.equal(R.canFollow('','ねこ','ja'),true);
+});
 test('English chain uses the last alphabetic letter, not Japanese word rules',()=>{
   assert.equal(R.nextLetter('Ice cream','en'),'m');
   assert.equal(R.canFollow('cat','Tiger','en'),true);
@@ -60,4 +65,10 @@ test('duplicate player names do not make another person’s word count as your o
 test('contest validates selections and cannot double-count a duplicated selection',()=>{
   assert.deepEqual(R.contestScores([5,0],[1,1,-1,100]),[5,10]);
   assert.throws(()=>R.contestScores([0,0],[]));
+});
+test('contest representative artwork follows the winner, while legacy games keep their final image',()=>{
+  assert.equal(R.artworkIndex({variant:'contest',contestWinners:[0]},3),0);
+  assert.equal(R.artworkIndex({variant:'contest',contestWinners:[1,0]},3),1);
+  assert.equal(R.artworkIndex({variant:'contest',contestWinners:[999,2]},3),2);
+  assert.equal(R.artworkIndex(null,3),2);
 });
