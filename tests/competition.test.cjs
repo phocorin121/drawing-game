@@ -26,9 +26,11 @@ test('telephone snapshots resume the score and next role without mutating the sa
   const restored=R.restoreTelephoneMatch(match);assert.ok(restored);R.nextTelephoneRound(restored);assert.equal(restored.order.at(-1),0);assert.equal(match.round,0);assert.deepEqual(restored.scores,[0,0,10]);
   for(const bad of [null,{}, {...match,order:[0,0,1]}, {...match,scores:[0]}, {...match,round:3}])assert.equal(R.restoreTelephoneMatch(bad),null);
 });
-test('every easy reference has exactly one continuous outline with no disconnected decorative strokes',()=>{
+test('easy references cover familiar objects and a cat face with a few recognizable details',()=>{
   assert.equal(references.easy.length,6);
-  for(const item of references.easy){assert.equal((item.path.match(/M/gi)||[]).length,1);const svg=decodeURIComponent(references.easyImage(item).split(',')[1]);assert.equal((svg.match(/<path /g)||[]).length,1);assert.ok(!svg.includes('<circle'));}
+  assert.equal(new Set(references.easy.map(item=>item.id)).size,6);
+  for(const id of ['mug','umbrella','ice-cream','cat-face'])assert.ok(references.easy.some(item=>item.id===id));
+  for(const item of references.easy){assert.ok(item.paths.length>=2&&item.paths.length<=4);assert.equal(item.title.length,2);const svg=decodeURIComponent(references.easyImage(item).split(',')[1]);assert.equal((svg.match(/<path /g)||[]).length,item.paths.length);assert.ok(!['circle','triangle','square'].includes(item.id));}
 });
 test('hard references are bundled JPEG photographs with source and credit metadata',()=>{
   assert.equal(references.photos.length,3);
@@ -75,7 +77,7 @@ test('reference drawing and shared-memory games prepare the same reference types
       await f.context.runWithContestReference(()=>{assert.ok(f.context.preparedContestReference);assert.equal(f.context.referenceBusy,true);started=true;},true);
       assert.equal(started,true);assert.equal(f.context.referenceBusy,false);
       const reference=f.context.preparedContestReference;
-      assert.equal(reference.meta.type,level==='かんたん'?'single-path':level==='むずかしい'?'photo':'illustration');
+      assert.equal(reference.meta.type,level==='かんたん'?'simple-illustration':level==='むずかしい'?'photo':'illustration');
       assert.equal(f.context.makeMemoryExample(),reference.dataUrl);assert.equal(f.illustrationCalls(),level==='ふつう'?1:0);
       prepared.push(JSON.stringify(reference));
     }

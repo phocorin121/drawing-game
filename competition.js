@@ -15,7 +15,7 @@ function telephoneSetupHelp(){
 }
 function competitionModeDescription(){
   if(mode==='telephone')$('modeDescription').textContent=ui('最後の人が全員の絵を見て回答し、正解10点・惜しい5点。役割を交代し、全員が1回回答したら合計点で勝負します。','The final guesser uses all drawings. Correct earns 10, close earns 5. Rotate roles until everyone has guessed once, then compare total scores.');
-  if(mode==='memory')$('modeDescription').textContent=(isContest()?ui('全員が同じお手本を見ながら1枚ずつ描きます。最も似た作品をみんなで選び10点。','Everyone draws while looking at the same reference. Pick the closest match for 10 points. '):ui('全員で一度だけ10秒見て覚え、お手本を隠したあと順番に記憶だけで描きます。最後に見比べる、得点なしの遊び方です。','Everyone studies one reference together for 10 seconds. Hide it, then take turns drawing from memory. Compare at the end; no points. '))+ui('どちらの遊び方も、簡単は一筆の形、普通はイラスト、難しいは実写です。','Both ways to play use single-line shapes on Easy, illustrations on Normal, and real photos on Hard.');
+  if(mode==='memory')$('modeDescription').textContent=(isContest()?ui('全員が同じお手本を見ながら1枚ずつ描きます。最も似た作品をみんなで選び10点。','Everyone draws while looking at the same reference. Pick the closest match for 10 points. '):ui('全員で一度だけ10秒見て覚え、お手本を隠したあと順番に記憶だけで描きます。最後に見比べる、得点なしの遊び方です。','Everyone studies one reference together for 10 seconds. Hide it, then take turns drawing from memory. Compare at the end; no points. '))+ui('どちらの遊び方も、簡単は身近なものや猫の顔のシンプルな絵、普通はカラフルなイラスト、難しいは実写です。','Both ways to play use simple drawings of familiar objects and a cat face on Easy, colorful illustrations on Normal, and real photos on Hard.');
   if(mode==='relay')$('modeDescription').textContent=isChain()?ui('同じ人が前の絵の答えを文字で入力し、次の言葉を新しい絵にします。最後に絵と言葉を公開して、どこで変わったか楽しみます。','The same player names the previous picture, then draws the next word on a fresh canvas. Reveal the pictures and words at the end to find what changed.'):ui('全員で1枚の絵に順番に描き足します。前の人の線は消さず、完成作品を楽しむ得点なしの遊び方です。','Take turns adding to one shared canvas. Earlier strokes stay. Enjoy the finished work together; no points.');
 }
 $('count').addEventListener('change',telephoneSetupHelp);
@@ -36,11 +36,11 @@ async function loadPhotoReference(item){
   photoCache.set(item.id,pending);pending.catch(()=>photoCache.delete(item.id));return pending;
 }
 async function prepareContestReference(level){
-  if(level==='かんたん'){const item=chooseReference(ContestReferences.easy,level);return {dataUrl:ContestReferences.easyImage(item),meta:{id:item.id,type:'single-path',difficulty:level,title:item.title}};}
+  if(level==='かんたん'){const item=chooseReference(ContestReferences.easy,level);return {dataUrl:ContestReferences.easyImage(item),meta:{id:item.id,type:'simple-illustration',difficulty:level,title:item.title}};}
   if(level==='むずかしい'){const item=chooseReference(ContestReferences.photos,level);return {dataUrl:await loadPhotoReference(item),meta:{id:item.id,type:'photo',difficulty:level,title:item.title,credit:item.credit,source:item.source,license:item.license}};}
   return {dataUrl:competitionBase.makeMemoryExample(),meta:{type:'illustration',difficulty:level,title:ui('イラストのお手本','Illustrated reference')}};
 }
-function referenceDescription(meta){return meta?.type==='single-path'?ui('簡単：一筆で描ける形','Easy: a single-line shape'):meta?.type==='photo'?ui('難しい：実写のお手本','Hard: a real photograph'):ui('普通：イラストのお手本','Normal: an illustrated reference');}
+function referenceDescription(meta){return meta?.type==='simple-illustration'?ui('簡単：身近なものと猫の顔','Easy: familiar objects and a cat face'):meta?.type==='single-path'?ui('簡単：一筆で描ける形','Easy: a single-line shape'):meta?.type==='photo'?ui('難しい：実写のお手本','Hard: a real photograph'):ui('普通：イラストのお手本','Normal: an illustrated reference');}
 async function runWithContestReference(action,needsSettings){
   if(referenceBusy)return;
   if(mode!=='memory'){preparedContestReference=null;contestReferenceMeta=null;action();return;}
@@ -55,7 +55,7 @@ async function runWithContestReference(action,needsSettings){
 }
 makeMemoryExample=function(){return mode==='memory'&&preparedContestReference?preparedContestReference.dataUrl:competitionBase.makeMemoryExample();};
 updateDifficultyHelp=function(){
-  if(mode==='memory'){$('difficultyHelp').textContent=$('difficulty').value==='かんたん'?ui('簡単：一筆書きで描けるシンプルな形。何度描き直してもOK。','Easy: simple shapes you can draw in one line. Retries are welcome.'):$('difficulty').value==='むずかしい'?ui('難しい：実在するものの写真がお手本です。','Hard: the reference is a photograph of a real object.'):ui('普通：今までのカラフルなイラストがお手本です。','Normal: the reference is a familiar colorful illustration.');return;}
+  if(mode==='memory'){$('difficultyHelp').textContent=$('difficulty').value==='かんたん'?ui('簡単：マグカップ・傘・アイスクリーム・猫の顔など。輪郭に少し特徴を足して描こう。一筆でなくてOK。','Easy: mugs, umbrellas, ice cream, cat faces and more. Draw the outline and a few details. More than one stroke is welcome.'):$('difficulty').value==='むずかしい'?ui('難しい：実在するものの写真がお手本です。','Hard: the reference is a photograph of a real object.'):ui('普通：今までのカラフルなイラストがお手本です。','Normal: the reference is a familiar colorful illustration.');return;}
   competitionBase.updateDifficultyHelp();
 };
 const previousCompetitionSetup=setup;
@@ -85,7 +85,7 @@ function appendReferenceCredit(area,meta,includeType=true){
 openCanvas=function(){
   competitionBase.openCanvas();
   if(isContest()&&contestReferenceMeta&&!$('draw').classList.contains('hide')){
-    referenceLabel.textContent=referenceDescription(contestReferenceMeta);referenceHelp.textContent=contestReferenceMeta.type==='single-path'?ui('お手本は一続きの線です。一筆で描いても、描き直してもOK。','The reference is one continuous line. Try one stroke, or redraw as needed.'):ui('全員同じお手本です。大きく見ながら描いてOK。','Everyone gets this same reference. Enlarge it while drawing.');
+    referenceLabel.textContent=referenceDescription(contestReferenceMeta);referenceHelp.textContent=contestReferenceMeta.type==='simple-illustration'?ui('輪郭と少しの特徴を描いてみよう。何度描き直してもOK。','Try the outline and a few details. Redraw as often as you like.'):contestReferenceMeta.type==='single-path'?ui('お手本は一続きの線です。一筆で描いても、描き直してもOK。','The reference is one continuous line. Try one stroke, or redraw as needed.'):ui('全員同じお手本です。大きく見ながら描いてOK。','Everyone gets this same reference. Enlarge it while drawing.');
     referenceCredit.replaceChildren();if(contestReferenceMeta.type==='photo')appendReferenceCredit(referenceCredit,contestReferenceMeta,false);referenceCredit.hidden=contestReferenceMeta.type!=='photo';
   }
 };
